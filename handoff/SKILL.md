@@ -7,9 +7,7 @@ argument-hint: "[what to hand off, e.g. 'the auth refactor']"
 
 Write a handoff prompt for another highly capable, trusted agent to continue work from this session. I'll copy and paste it myself.
 
-Scope: $ARGUMENTS
-
-If the scope is empty, cover the whole session. Otherwise cover only that, and leave out the session's other work unless the agent needs it for this.
+Use any arguments appended to this request as the scope. If none were supplied, cover the whole session. Otherwise cover only that topic and omit other work unless the next agent needs it.
 
 Include what the agent can't learn by reading the repo: the goal, decisions made and why, current state, what's left, open questions, and gotchas found. Point to files by path rather than pasting them.
 
