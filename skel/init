@@ -1,0 +1,40 @@
+#!/bin/sh
+# Copies the template beside this script into the current directory, which
+# must be the top of a git repository, with the project's name filled in.
+# Writes nothing when a file it would write is already there.
+# Usage: init [NAME]   NAME is the directory's name when not given.
+set -eu
+template=$(cd "$(dirname "$0")/template" && pwd)
+name=${1:-$(basename "$PWD")}
+
+case $name in
+  '' | *[!A-Za-z0-9._\ -]*)
+    echo "init: a name may hold only letters, digits, spaces, and . _ -" >&2
+    exit 1
+    ;;
+esac
+if [ "$(git rev-parse --show-toplevel 2>/dev/null)" != "$(pwd -P)" ]; then
+  echo "init: run this at the top of a git repository (git init first)" >&2
+  exit 1
+fi
+
+files=$(cd "$template" && find . -type f | sed 's|^\./||' | sort)
+taken=
+for file in $files; do
+  [ -e "$file" ] && taken="$taken $file"
+done
+if [ -n "$taken" ]; then
+  echo "init: already here, nothing written:$taken" >&2
+  exit 1
+fi
+
+for file in $files; do
+  mkdir -p "$(dirname "$file")"
+  sed "s|{{name}}|$name|g" "$template/$file" > "$file"
+  echo "wrote $file"
+done
+chmod +x check docs/check_links.py
+
+echo
+echo "To fill in:"
+grep -n 'TODO(skel)' $files

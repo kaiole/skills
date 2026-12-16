@@ -1,0 +1,8 @@
+#!/bin/sh
+# Every gate a change must pass: the docs' links, then the project's own.
+set -eu
+cd "$(dirname "$0")"
+
+python3 docs/check_links.py
+# TODO(skel): the project's gates, in the order they fail fastest:
+# formatting, lint, build, tests.
