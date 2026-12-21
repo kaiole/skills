@@ -30,8 +30,7 @@ part was reviewed, cover the remaining changes and their interactions.
    incomplete review.
 3. **Publish** — [../pr/SKILL.md](../pr/SKILL.md).
    If a CI fix changes behavior, get a focused independent review of the
-   fix before pushing. Keep the review and CI retry limits across stages;
-   don't restart the workflow to reset them.
+   fix before pushing. Don't restart the workflow to reset CI retries.
 
 Resolve routine problems yourself. Involve me only for a material decision
 the available context can't settle, evidence that invalidates an agreed

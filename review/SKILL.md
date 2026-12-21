@@ -48,10 +48,14 @@ the fixes and regressions they might introduce. Supply the updated changes.
 Don't restart the general review or run another simplification pass.
 Advisories never require another round.
 
-Stop when no confirmed blockers or required rechecks remain. Allow at most
-three rounds including the first. If independent review is unavailable,
-a blocker remains or a required recheck couldn't run, report the review as
-incomplete. Never infer approval from running out of rounds.
+Continue fixing confirmed blockers and independently rechecking the fixes
+until no blockers or required rechecks remain. There's no round limit.
+
+Don't reopen rejected findings without new evidence. If the same defect
+keeps returning or fixes undo one another, reassess the cause instead of
+repeating the cycle. If you can't make further progress or a required
+independent review can't run, report the review as incomplete and explain
+what remains.
 
 Report fixes, verification and remaining concerns. Leave edits uncommitted
 and don't push.
