@@ -13,4 +13,4 @@ Include what the agent can't learn by reading the repo: the goal, decisions made
 
 Don't be overly defensive. Trust the agent.
 
-Output the prompt in chat as one ````markdown block (four backticks, so code blocks inside it don't break it). Don't publish it as an Artifact or write it to a file.
+Output the prompt in chat. Don't publish it as an Artifact or write it to a file.
