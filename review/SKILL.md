@@ -21,16 +21,12 @@ files. Remove any temporary file after review.
 Don't prime it with the implementer's assessment. Give it the following
 brief, not the job of fixing its findings:
 
-> Check the implementation against the requirements and decisions. Read
-> the surrounding code and callers. Look for missing or unintended behavior,
-> invalid assumptions, edge cases, regressions, integration problems, stale
-> remnants of earlier iterations and meaningful gaps in test coverage.
+> Check the implementation against the requirements and decisions. Assess
+> regressions and test coverage in the context of the surrounding code and
+> callers.
 >
-> Look for simpler ways to meet the same requirements. Consider redundant
-> checks where upstream guarantees suffice or natural failure is acceptable,
-> premature abstractions, needless indirection, duplication, single-use
-> helpers clearer inline and tests that add little confidence. Prefer
-> straightforward code over clever brevity.
+> Identify opportunities to materially simplify the implementation without
+> sacrificing correctness, clarity or maintainability.
 >
 > For each finding, give the location, evidence and consequence. A blocker
 > is a concrete correctness problem, unmet requirement or material gap in

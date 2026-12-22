@@ -10,10 +10,10 @@ argument-hint: "[task, milestone, spec or existing PR]"
 Own the work through a merge-ready PR. Never merge, enable auto-merge or
 deploy. Use the requested scope or the task already in progress.
 
-Stay in this session. Read the sibling instructions below relative to this
-skill's directory and follow them yourself. Delegate only the independent
-review. Carry the scope, decisions, base and verification results across
-stages. Give short progress updates instead of asking permission to proceed.
+Coordinate the workflow in this session. Read and follow the sibling skills
+linked below. You can delegate work, but remain responsible for the result.
+Carry the scope, decisions, base and verification results across stages.
+Give short progress updates instead of asking permission to proceed.
 
 Inspect the branch, working tree, project docs and any existing PR, review
 comments and checks. Resume from the evidence. Don't redo completed work,

@@ -39,8 +39,7 @@ feedback when available to find friction the docs miss.
 
 If both paths already work well, leave the repository alone.
 
-- On a new project, start with a short `README.md` and `CONTRIBUTING.md`.
-  If there's no code yet, explain the idea, its current state and how to
+- If there's no code yet, explain the idea, its current state and how to
   participate now. Omit steps that don't exist. No placeholders or filler.
 - In an existing project, keep what works, including its voice and layout.
   Give each instruction one home and link to it where needed. Edit sources,
