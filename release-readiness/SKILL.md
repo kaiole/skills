@@ -17,12 +17,16 @@ unsafe steps and report what that leaves unverified.
 
 ## Identify the candidate
 
-Read the project instructions. Use the requested scope or infer it from the
-working tree, tags, releases, manifests and release process. Identify the
-candidate, audience, distribution channels and comparison base. Distinguish
-an intended version from an existing tag. Account for staged, unstaged and
-untracked work without assuming it will ship. Ask only when ambiguity would
-materially change the assessment.
+Read the project instructions. Identify the candidate and comparison base
+from the request, working tree, tags, releases, manifests and release process.
+Distinguish an intended version from an existing tag. Account for staged,
+unstaged and untracked work without assuming it will ship.
+
+Use the maintainer's stated goals and established commitments to decide
+which audience, distribution channels and level of support to assess.
+Going public alone doesn't imply a supported release. If an unresolved
+choice would change the verdict or what you test, ask the maintainer
+before relying on it. Keep checking independent areas in the meantime.
 
 - **Going public:** Consider the whole repository and the history and refs
   that would become visible, not just the files in the latest checkout.
