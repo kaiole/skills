@@ -1,73 +1,27 @@
 ---
 name: save-idea
-description: Save the idea worked out in this conversation as a standalone document in ~/vault/ideas/active. Use only when the user asks to save, keep or write up the idea; never on your own.
+description: Save or refine a rough idea in the user's private idea collection, only when the user asks. Don't save a brainstorm automatically.
 ---
 
 # Save idea
 
-Write the idea from this conversation to one Markdown file in
-`~/vault/ideas/active/`. The file is a blueprint: a new agent with no other
-context may later read it once to start the work, and the user browses these
-files to compare ideas.
+Write for the person coming back to this idea without the conversation.
+Capture what makes it worth revisiting, the reasoning that mattered and
+what's still uncertain. A sketch can stay a sketch. Let the idea determine
+the length, structure and level of technical detail.
 
-## Rules
+For a new idea, run `idea new SLUG` from the conversation's working directory
+with a short, descriptive kebab-case name. It reserves a folder under
+`~/mem/ideas/<project>/` and prints the path for `README.md`. If the name is
+taken, choose another without inspecting the existing folder. If the private
+workspace is unavailable, ask rather than saving elsewhere.
 
-- Save only when the user asks.
-- Never read a file under `~/vault/ideas/` unless the user gave you that file
-  in this conversation. Earlier ideas must not influence this one.
-- You may list the filenames in `active/`, `archive/` and `started/`, only to
-  choose a name that isn't taken in any of them. If the name you wanted is
-  taken, choose another and say so; don't open the existing file.
-- Never overwrite, move or delete a file there. The one exception is a file
-  the user gave you to refine: rewrite it in place, in the folder it is in. If
-  that folder is `archive/` or `started/`, tell the user to run `keep NAME` in
-  `~/vault/ideas` to bring it back to `active/`.
-- The folder is the status. Put no status, date, tags or frontmatter in the
-  file.
+Make the README stand alone. Add as many supporting Markdown files as help,
+linking them from the README with relative paths. Don't store secrets.
 
-## Name
+Only read or refine an existing idea when the user specifically selected it
+in this conversation. Work in that folder; don't browse other ideas, change
+lifecycle metadata, or create development memory. Starting an idea is the
+user's decision.
 
-Lowercase kebab-case, short, ending in `.md`: `feed-handler-replay.md`.
-Create `~/vault/ideas/active/` if it doesn't exist.
-
-## Contents
-
-The reader has not seen this conversation. Write so the file stands alone: no
-"as discussed", and define any term the conversation invented.
-
-```markdown
-# <Title>
-
-## Purpose
-
-What it is, who it is for and why it is worth doing.
-
-## Direction
-
-The decisions that were settled, each with its reason.
-
-## Considerations
-
-Relevant findings, constraints and technical insights that informed the idea
-but aren't settled decisions. Explain why they matter. Omit this section if
-there are none.
-
-## Rejected alternatives
-
-Only alternatives actually considered and dropped, each with its reason.
-Don't infer rejections by reversing a design decision.
-
-## Open questions
-
-What is unresolved, and what would settle it.
-```
-
-- Don't invent content to fill a required section; write "None yet" instead.
-- Leave out the implementation plan: steps, file layout, task lists. Whoever
-  starts the work plans it with the code in front of them. A technical choice
-  that was a decision belongs under Direction.
-- Leave out the story of how the conversation went.
-
-## After saving
-
-Give the file's path and nothing else about the folder.
+Return the README path.
