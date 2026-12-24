@@ -46,17 +46,23 @@ What it is, who it is for and why it is worth doing.
 
 The decisions that were settled, each with its reason.
 
+## Considerations
+
+Relevant findings, constraints and technical insights that informed the idea
+but aren't settled decisions. Explain why they matter. Omit this section if
+there are none.
+
 ## Rejected alternatives
 
-What was considered and dropped, each with its reason.
+Only alternatives actually considered and dropped, each with its reason.
+Don't infer rejections by reversing a design decision.
 
 ## Open questions
 
 What is unresolved, and what would settle it.
 ```
 
-- Record what was decided in the conversation. Don't invent decisions to fill
-  a section; write "None yet" instead.
+- Don't invent content to fill a required section; write "None yet" instead.
 - Leave out the implementation plan: steps, file layout, task lists. Whoever
   starts the work plans it with the code in front of them. A technical choice
   that was a decision belongs under Direction.
