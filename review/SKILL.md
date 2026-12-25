@@ -7,51 +7,18 @@ argument-hint: "[scope or base ref]"
 
 # Review
 
-Review the requested scope or the current task. Identify the base and
-inspect the full change: task commits since the branch point, staged and
-unstaged edits, and new files. Exclude unrelated work. Reconstruct the
-requirements and decisions from the conversation and project docs.
+Have a fresh read-only subagent review the requested scope or our current
+work. Give it the requirements, decisions and full change, including new
+and uncommitted files, without the implementer's conclusions.
 
-## Independent review
+Ask for concrete regressions, unmet requirements, gaps in verification
+and worthwhile simplifications. Each finding needs a location, evidence
+and impact. A clean review is fine.
 
-Delegate to a fresh read-only subagent. Supply the requirements, decisions,
-scope, and access to the complete change. If the reviewer can't run Git,
-give it the diff directly or via a private temporary file, including new
-files. Remove any temporary file after review.
-Don't prime it with the implementer's assessment. Give it the following
-brief, not the job of fixing its findings:
+Check the findings yourself. Fix confirmed blockers, apply worthwhile
+simplifications within scope and verify the result. Have the reviewer
+recheck only fixes for blockers and changes in behavior. If review can't
+run or stops making progress, say what's still unverified.
 
-> Check the implementation against the requirements and decisions. Assess
-> regressions and test coverage in the context of the surrounding code and
-> callers.
->
-> Identify opportunities to materially simplify the implementation without
-> sacrificing correctness, clarity or maintainability.
->
-> For each finding, give the location, evidence and consequence. A blocker
-> is a concrete correctness problem, unmet requirement or material gap in
-> verification. Simplifications and other improvements are advisory.
-> Say so if nothing warrants a change. Don't edit files.
-
-## Resolve findings
-
-Check each finding yourself. Reject unsupported claims. Fix confirmed
-blockers and apply worthwhile simplifications within scope. Verify the
-final result with checks proportional to the risk.
-
-If you fixed a blocker or changed behavior, have the reviewer check only
-the fixes and regressions they might introduce. Supply the updated changes.
-Don't restart the general review or run another simplification pass.
-Advisories never require another round.
-
-Continue fixing confirmed blockers and independently rechecking the fixes
-until no blockers or required rechecks remain. There's no round limit.
-
-Don't reopen rejected findings without new evidence. If the same defect
-keeps returning or fixes undo one another, reassess the cause instead of
-repeating the cycle. If you can't make further progress or a required
-independent review can't run, report the review as incomplete and explain
-what remains.
-
-Report fixes, verification and remaining concerns. Leave edits uncommitted
+Report fixes, checks and remaining concerns. Leave edits uncommitted
 and don't push.
